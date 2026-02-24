@@ -1,0 +1,249 @@
+{
+  "nextUserId": 10,
+  "nextCompletionId": 22,
+  "users": [
+    {
+      "id": 1,
+      "name": "Local User",
+      "email": "localuser@example.com",
+      "password_hash": "$2b$10$4vhjuXoQbgVG36gWD0Bqkum9vY5VKrpkhznikgaX3Os6ZKPdGfz4e",
+      "grade_level": "10",
+      "section": "A",
+      "confidence_points": 1,
+      "current_streak": 1,
+      "created_at": "2026-02-24T12:02:18.964Z",
+      "last_penalty_check": "2026-02-24"
+    },
+    {
+      "id": 2,
+      "name": "limerson",
+      "email": "leonardmorelopez11@gmail.com",
+      "password_hash": "$2b$10$9EY6j4uipiwUZkCMKQ3DyeR/V6k8soLPoAAFJEHYYXHnjCUq0FHsG",
+      "grade_level": "12",
+      "section": "ewan",
+      "confidence_points": 18,
+      "current_streak": 18,
+      "created_at": "2026-02-24T12:08:27.877Z",
+      "last_penalty_check": "2026-02-24"
+    },
+    {
+      "id": 3,
+      "name": "Admin One",
+      "email": "admin1@example.com",
+      "password_hash": "$2b$10$V2iUcEVElq2rtra5zL9ba.gF8K6ZjwW132w9TXz.bvqSfatO.Gg/e",
+      "grade_level": "Teacher",
+      "section": "A",
+      "is_admin": false,
+      "confidence_points": 0,
+      "current_streak": 0,
+      "created_at": "2026-02-24T12:21:56.489Z",
+      "last_penalty_check": "2026-02-24"
+    },
+    {
+      "id": 4,
+      "name": "Admin One",
+      "email": "admin20260224202217@example.com",
+      "password_hash": "$2b$10$48U/tyfm4Ebodt7jB0tBneKHKoKE.NCs.Tgzj.ap/TavQYM9Lo6XS",
+      "grade_level": "Teacher",
+      "section": "A",
+      "is_admin": false,
+      "confidence_points": 0,
+      "current_streak": 0,
+      "created_at": "2026-02-24T12:22:17.773Z",
+      "last_penalty_check": "2026-02-24"
+    },
+    {
+      "id": 5,
+      "name": "Admin One",
+      "email": "admin20260224202239@example.com",
+      "password_hash": "$2b$10$ztkDsGtQus7OLlS7ybe4RuaazksPw7V2jaz0agOQyVo8Fg8CWtWMi",
+      "grade_level": "Teacher",
+      "section": "A",
+      "is_admin": true,
+      "confidence_points": 0,
+      "current_streak": 0,
+      "created_at": "2026-02-24T12:22:40.755Z",
+      "last_penalty_check": "2026-02-24"
+    },
+    {
+      "id": 6,
+      "name": "x",
+      "email": "x1771936596798@e.com",
+      "password_hash": "h",
+      "grade_level": "1",
+      "section": "a",
+      "is_admin": false,
+      "confidence_points": 0,
+      "current_streak": 0,
+      "created_at": "2026-02-24T12:36:36.803Z",
+      "last_penalty_check": "2026-02-24"
+    },
+    {
+      "id": 7,
+      "name": "Debug User",
+      "email": "debug1771936809108@example.com",
+      "password_hash": "$2b$10$05mW1fdtmF0xETxkgvq7R.J/39xwmo82pJI7XGdkpqKWa5s9trCR6",
+      "grade_level": "12",
+      "section": "wala",
+      "is_admin": true,
+      "confidence_points": 0,
+      "current_streak": 0,
+      "created_at": "2026-02-24T12:40:09.340Z",
+      "last_penalty_check": "2026-02-24"
+    },
+    {
+      "id": 8,
+      "name": "admin",
+      "email": "limersonlopez05@gmail.com",
+      "password_hash": "$2b$10$VZK3OQYWp9plfbrfx6Oj2ua9c2Qak1vjCXakf5KbywIncR7MQ2vRm",
+      "grade_level": "12",
+      "section": "ewan",
+      "is_admin": true,
+      "confidence_points": 1,
+      "current_streak": 1,
+      "created_at": "2026-02-24T12:43:12.183Z",
+      "last_penalty_check": "2026-02-24"
+    },
+    {
+      "id": 9,
+      "name": "leonard",
+      "email": "limersonlopez@gmail.com",
+      "password_hash": "$2b$10$ce00NR9H/AuTf3pTvhE5CuVMnupri6FECHZR4daY/DWwXRCeScWJe",
+      "grade_level": "12",
+      "section": "wala",
+      "is_admin": false,
+      "confidence_points": 1,
+      "current_streak": 1,
+      "created_at": "2026-02-24T12:46:05.044Z",
+      "last_penalty_check": "2026-02-24"
+    }
+  ],
+  "completions": [
+    {
+      "id": 1,
+      "user_id": 1,
+      "task_day_number": 4,
+      "created_at": "2026-02-24T12:02:32.750Z"
+    },
+    {
+      "id": 2,
+      "user_id": 2,
+      "task_day_number": 4,
+      "created_at": "2026-02-24T12:12:25.074Z"
+    },
+    {
+      "id": 3,
+      "user_id": 2,
+      "task_day_number": 4,
+      "created_at": "2026-02-24T12:12:27.419Z"
+    },
+    {
+      "id": 4,
+      "user_id": 2,
+      "task_day_number": 4,
+      "created_at": "2026-02-24T12:12:28.321Z"
+    },
+    {
+      "id": 5,
+      "user_id": 2,
+      "task_day_number": 4,
+      "created_at": "2026-02-24T12:12:28.982Z"
+    },
+    {
+      "id": 6,
+      "user_id": 2,
+      "task_day_number": 4,
+      "created_at": "2026-02-24T12:12:29.333Z"
+    },
+    {
+      "id": 7,
+      "user_id": 2,
+      "task_day_number": 4,
+      "created_at": "2026-02-24T12:12:29.665Z"
+    },
+    {
+      "id": 8,
+      "user_id": 2,
+      "task_day_number": 4,
+      "created_at": "2026-02-24T12:12:30.017Z"
+    },
+    {
+      "id": 9,
+      "user_id": 2,
+      "task_day_number": 4,
+      "created_at": "2026-02-24T12:12:30.358Z"
+    },
+    {
+      "id": 10,
+      "user_id": 2,
+      "task_day_number": 4,
+      "created_at": "2026-02-24T12:12:30.689Z"
+    },
+    {
+      "id": 11,
+      "user_id": 2,
+      "task_day_number": 4,
+      "created_at": "2026-02-24T12:12:31.011Z"
+    },
+    {
+      "id": 12,
+      "user_id": 2,
+      "task_day_number": 4,
+      "created_at": "2026-02-24T12:12:31.340Z"
+    },
+    {
+      "id": 13,
+      "user_id": 2,
+      "task_day_number": 4,
+      "created_at": "2026-02-24T12:12:31.670Z"
+    },
+    {
+      "id": 14,
+      "user_id": 2,
+      "task_day_number": 4,
+      "created_at": "2026-02-24T12:12:32.094Z"
+    },
+    {
+      "id": 15,
+      "user_id": 2,
+      "task_day_number": 4,
+      "created_at": "2026-02-24T12:12:32.516Z"
+    },
+    {
+      "id": 16,
+      "user_id": 2,
+      "task_day_number": 4,
+      "created_at": "2026-02-24T12:12:32.866Z"
+    },
+    {
+      "id": 17,
+      "user_id": 2,
+      "task_day_number": 4,
+      "created_at": "2026-02-24T12:12:33.218Z"
+    },
+    {
+      "id": 18,
+      "user_id": 2,
+      "task_day_number": 4,
+      "created_at": "2026-02-24T12:12:33.589Z"
+    },
+    {
+      "id": 19,
+      "user_id": 2,
+      "task_day_number": 4,
+      "created_at": "2026-02-24T12:12:33.961Z"
+    },
+    {
+      "id": 20,
+      "user_id": 9,
+      "task_day_number": 3,
+      "created_at": "2026-02-24T12:46:14.321Z"
+    },
+    {
+      "id": 21,
+      "user_id": 8,
+      "task_day_number": 0,
+      "created_at": "2026-02-24T14:44:50.622Z"
+    }
+  ]
+}

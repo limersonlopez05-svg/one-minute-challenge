@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One Minute Challenge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F4F8FB;
+      --primary: #4F8CFF;
+      --accent: #FFB84D;
+      --success: #4CAF50;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --stroke: #dbe7f8;
+      --radius: 18px;
+      --shadow: 0 10px 26px rgba(79, 140, 255, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at 6% 8%, #e7f0ff 0, transparent 32%),
+        radial-gradient(circle at 94% 12%, #fff1db 0, transparent 30%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 800px;
+      margin: 22px auto 40px;
+      padding: 0 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      margin-bottom: 14px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(79, 140, 255, 0.16);
+    }
+
+    .hidden { display: none; }
+
+    .hero {
+      text-align: center;
+      padding: 8px 4px 4px;
+      animation: fadeIn 0.45s ease;
+    }
+
+    .greet {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #30435f;
+      margin: 0 0 10px;
+    }
+
+    .title {
+      margin: 0;
+      font-size: clamp(2rem, 8vw, 3rem);
+      line-height: 1.08;
+      letter-spacing: -0.8px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .subtext {
+      margin: 10px 0 6px;
+      color: #44556f;
+      font-size: 1.02rem;
+      font-weight: 500;
+    }
+
+    .quote {
+      margin: 0;
+      color: #6b7280;
+      font-size: 0.93rem;
+    }
+
+    .auth-card h2 {
+      margin: 0 0 12px;
+      font-size: 1.25rem;
+    }
+
+    .row {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    input, button, select {
+      width: 100%;
+      border-radius: 14px;
+      font: inherit;
+      padding: 11px 13px;
+    }
+
+    input, select {
+      border: 1px solid var(--stroke);
+      background: #fdfefe;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #8fb4ff;
+      box-shadow: 0 0 0 3px rgba(79, 140, 255, 0.16);
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+      font-weight: 700;
+      transition: transform 0.14s ease, filter 0.18s ease;
+    }
+
+    button:hover { transform: translateY(-1px); filter: brightness(0.98); }
+    button:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(120deg, #4F8CFF, #6FA6FF);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #e8f0ff;
+      color: #244a92;
+    }
+
+    .error { color: #dc2626; margin: 8px 0 0; }
+    .muted { color: var(--muted); }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .top-actions button { width: auto; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .stat-card {
+      border-radius: 18px;
+      padding: 16px;
+      background: #fff;
+      border: 1px solid var(--stroke);
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease;
+    }
+
+    .stat-card:hover { transform: translateY(-2px); }
+
+    .stat-label {
+      font-size: 0.95rem;
+      color: #49566b;
+      margin: 0 0 8px;
+      font-weight: 600;
+    }
+
+    .stat-value {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .task-card {
+      padding: 20px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #ffffff, #f8fbff);
+    }
+
+    .task-title {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .task-text {
+      margin: 0 0 14px;
+      color: #3f4f66;
+      line-height: 1.5;
+    }
+
+    .task-btn {
+      background: linear-gradient(120deg, #4F8CFF, #FFB84D);
+      color: #fff;
+      font-size: 1rem;
+      padding: 13px 14px;
+      border-radius: 16px;
+      animation: bounceSoft 2s ease-in-out infinite;
+    }
+
+    @keyframes bounceSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .progress-wrap {
+      margin-top: 14px;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      color: #4b5563;
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e8effb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #4CAF50, #7ecf82);
+      border-radius: 999px;
+      transition: width 0.6s ease;
+    }
+
+    .section-title {
+      margin: 16px 0 10px;
+      font-size: 0.94rem;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+      font-weight: 800;
+      color: #68758c;
+    }
+
+    .badges {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      border: 1px solid var(--stroke);
+      border-radius: 16px;
+      padding: 12px;
+      background: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .badge.locked {
+      opacity: 0.45;
+      filter: grayscale(0.25);
+    }
+
+    .badge-title {
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .badge-meta {
+      margin: 2px 0 0;
+      color: #6b7280;
+      font-size: 0.86rem;
+    }
+
+    .moods {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .mood-btn {
+      border: 1px solid var(--stroke);
+      background: #fff;
+      color: #344256;
+      border-radius: 14px;
+      padding: 11px 12px;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .mood-btn.active {
+      border-color: #8db2ff;
+      background: #eef4ff;
+      color: #173c85;
+    }
+
+    .history-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .history-item {
+      border: 1px solid var(--stroke);
+      border-radius: 14px;
+      padding: 10px 12px;
+      background: #fbfdff;
+    }
+
+    .history-date {
+      margin: 0 0 4px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .history-status {
+      margin: 0 0 3px;
+      font-weight: 700;
+    }
+
+    .history-note {
+      margin: 0;
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+
+    .status-complete { color: #15803d; }
+    .status-pending { color: #b45309; }
+    .status-missed { color: #b91c1c; }
+
+    .overview-card { margin-top: 14px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 9px 8px;
+      border-bottom: 1px solid #ecf2ff;
+      text-align: left;
+    }
+
+    th {
+      background: #f4f8ff;
+      font-weight: 700;
+      color: #3d4f70;
+    }
+
+    .confetti {
+      position: fixed;
+      width: 8px;
+      height: 12px;
+      top: -20px;
+      border-radius: 2px;
+      opacity: 0.95;
+      pointer-events: none;
+      z-index: 9999;
+      animation: fall 1.3s linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(480deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (min-width: 700px) {
+      .stats-grid { grid-template-columns: repeat(3, 1fr); }
+      .badges { grid-template-columns: repeat(3, 1fr); }
+      .moods { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <p class="greet">👋 Hey, Student!</p>
+      <h1 class="title">One Minute Challenge</h1>
+      <p class="subtext">Small actions. Big confidence.</p>
+      <p class="quote">"Every brave minute today becomes confidence tomorrow."</p>
+    </section>
+
+    <section id="authView" class="card auth-card">
+      <h2 id="authTitle">Login</h2>
+      <form id="authForm">
+        <div class="row" id="signupOnly" style="display:none;">
+          <input name="name" placeholder="Name" />
+          <input name="grade_level" placeholder="Grade Level" />
+          <input name="section" placeholder="Section" />
+          <input name="admin_code" placeholder="Admin Code (optional)" />
+        </div>
+        <div class="row">
+          <input name="email" type="email" placeholder="Email" required />
+          <input name="password" type="password" placeholder="Password" required />
+        </div>
+        <button id="authSubmit" class="btn-primary" type="submit">Login</button>
+      </form>
+      <p id="authError" class="error"></p>
+      <button id="toggleAuth" class="btn-secondary" style="margin-top:8px;">No account yet? Sign up</button>
+      <p class="muted" style="margin-top:10px;">Build confidence one minute at a time.</p>
+    </section>
+
+    <section id="dashboardView" class="hidden">
+      <div class="top-actions">
+        <button id="notifyBtn" class="btn-secondary">Enable Reminder</button>
+        <button id="logoutBtn" class="btn-secondary">Logout</button>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card">
+          <p class="stat-label">🔥 Current Streak</p>
+          <p id="streak" class="stat-value">0 Days</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">💪 Strength Level</p>
+          <p id="habitLevel" class="stat-value">Beginner</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">📊 Weekly Score</p>
+          <p id="weeklyScoreText" class="stat-value">0/7</p>
+        </article>
+      </div>
+
+      <article class="card task-card">
+        <h3 class="task-title">🎯 Today's 1-Minute Task</h3>
+        <p id="todayTask" class="task-text">-</p>
+        <button id="completeBtn" class="task-btn">🎉 I Did It!</button>
+        <div class="progress-wrap">
+          <div class="progress-head">
+            <span>Weekly progress</span>
+            <span id="weeklyRank">Fresh Start</span>
+          </div>
+          <div class="progress-track">
+            <div id="weeklyProgressBar" class="progress-fill"></div>
+          </div>
+        </div>
+        <p id="dashError" class="error"></p>
+      </article>
+
+      <h4 class="section-title">Badge / Achievement</h4>
+      <section class="badges">
+        <article id="badge7" class="badge locked">
+          <div>
+            <p class="badge-title">🥉 Confidence Starter</p>
+            <p class="badge-meta">7 days</p>
+          </div>
+          <strong>Locked</strong>
+        </article>
+        <article id="badge14" class="badge locked">
+          <div>
+            <p class="badge-title">🥈 Brave Speaker</p>
+            <p class="badge-meta">14 days</p>
+          </div>
+          <strong>Locked</strong>
+        </article>
+        <article id="badge30" class="badge locked">
+          <div>
+            <p class="badge-title">🥇 Class Champion</p>
+            <p class="badge-meta">30 days</p>
+          </div>
+          <strong>Locked</strong>
+        </article>
+      </section>
+
+      <h4 class="section-title">Reflection</h4>
+      <section class="card">
+        <h3 style="margin:0 0 10px;">💬 How did it feel today?</h3>
+        <div class="moods">
+          <button class="mood-btn" data-mood="relaxed">😌 Relaxed</button>
+          <button class="mood-btn" data-mood="nervous">😰 Nervous but tried</button>
+          <button class="mood-btn" data-mood="confident">😎 Confident</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3 style="margin:0 0 10px;">📝 7-Day Reflection History</h3>
+        <div id="reflectionHistory" class="history-list"></div>
+      </section>
+
+      <section id="overviewCard" class="card overview-card hidden">
+        <h3 style="margin:0 0 10px;">📚 Admin Progress Monitor</h3>
+        <div class="row" style="grid-template-columns:1fr 1fr auto;">
+          <select id="gradeFilter"><option value="">All Grade Levels</option></select>
+          <select id="sectionFilter"><option value="">All Sections</option></select>
+          <button id="refreshOverviewBtn" class="btn-secondary" style="width:auto;">Refresh</button>
+        </div>
+        <div style="overflow:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Grade</th>
+                <th>Section</th>
+                <th>Points</th>
+                <th>Streak</th>
+                <th>Weekly</th>
+              </tr>
+            </thead>
+            <tbody id="overviewBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </div>
+
+  <script>
+    const authView = document.getElementById("authView");
+    const dashboardView = document.getElementById("dashboardView");
+    const authForm = document.getElementById("authForm");
+    const authTitle = document.getElementById("authTitle");
+    const authSubmit = document.getElementById("authSubmit");
+    const toggleAuth = document.getElementById("toggleAuth");
+    const authError = document.getElementById("authError");
+    const signupOnly = document.getElementById("signupOnly");
+
+    const streakEl = document.getElementById("streak");
+    const habitLevelEl = document.getElementById("habitLevel");
+    const weeklyScoreTextEl = document.getElementById("weeklyScoreText");
+    const weeklyRankEl = document.getElementById("weeklyRank");
+    const todayTaskEl = document.getElementById("todayTask");
+    const weeklyProgressBar = document.getElementById("weeklyProgressBar");
+
+    const completeBtn = document.getElementById("completeBtn");
+    const dashError = document.getElementById("dashError");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const notifyBtn = document.getElementById("notifyBtn");
+
+    const badge7 = document.getElementById("badge7");
+    const badge14 = document.getElementById("badge14");
+    const badge30 = document.getElementById("badge30");
+
+    const moodButtons = Array.from(document.querySelectorAll(".mood-btn"));
+    const reflectionHistory = document.getElementById("reflectionHistory");
+
+    const overviewCard = document.getElementById("overviewCard");
+    const gradeFilter = document.getElementById("gradeFilter");
+    const sectionFilter = document.getElementById("sectionFilter");
+    const refreshOverviewBtn = document.getElementById("refreshOverviewBtn");
+    const overviewBody = document.getElementById("overviewBody");
+
+    let isSignup = false;
+    let currentDayIndex = 0;
+    let currentUser = null;
+    let currentUserIsAdmin = false;
+    let allUsers = [];
+
+    function getToken() {
+      return localStorage.getItem("token");
+    }
+
+    function todayKey() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function reflectionKey() {
+      const userId = currentUser?.id || "anon";
+      return `reflection_${userId}_${todayKey()}`;
+    }
+
+    function formatShortDate(input) {
+      return new Date(input).toLocaleDateString("en-US", {
+        weekday: "short",
+        month: "short",
+        day: "numeric",
+      });
+    }
+
+    function dateKey(input = new Date()) {
+      const d = new Date(input);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function renderReflectionHistory(completions, userCreatedAt) {
+      const completionSet = new Set(
+        (Array.isArray(completions) ? completions : []).map((c) => dateKey(c.created_at))
+      );
+      const today = new Date();
+      const created = userCreatedAt ? new Date(userCreatedAt) : new Date(today);
+      const sevenDaysAgo = new Date(today);
+      sevenDaysAgo.setDate(today.getDate() - 6);
+      const startDate = created > sevenDaysAgo ? created : sevenDaysAgo;
+      const blocks = [];
+
+      for (let day = new Date(today); day >= startDate; day.setDate(day.getDate() - 1)) {
+        const current = new Date(day);
+        const key = dateKey(current);
+        const isToday = key === dateKey(today);
+        const done = completionSet.has(key);
+        const statusText = done ? "Completed" : (isToday ? "Pending today" : "Missed");
+        const statusClass = done ? "status-complete" : (isToday ? "status-pending" : "status-missed");
+        const note = done
+          ? "Great work. Task completed."
+          : (isToday ? "No reflection submitted yet." : "No completion recorded.");
+
+        blocks.push(`
+          <div class="history-item">
+            <p class="history-date">${formatShortDate(current)}</p>
+            <p class="history-status ${statusClass}">${statusText}</p>
+            <p class="history-note">${note}</p>
+          </div>
+        `);
+      }
+
+      reflectionHistory.innerHTML = blocks.join("");
+    }
+
+    function setAuthMode(signup) {
+      isSignup = signup;
+      authTitle.textContent = signup ? "Create Account" : "Login";
+      authSubmit.textContent = signup ? "Sign up" : "Login";
+      toggleAuth.textContent = signup
+        ? "Already have an account? Login"
+        : "No account yet? Sign up";
+      signupOnly.style.display = signup ? "grid" : "none";
+      authError.textContent = "";
+    }
+
+    function showAuth() {
+      authView.classList.remove("hidden");
+      dashboardView.classList.add("hidden");
+    }
+
+    function showDashboard() {
+      authView.classList.add("hidden");
+      dashboardView.classList.remove("hidden");
+    }
+
+    function setOverviewVisibility() {
+      overviewCard.classList.toggle("hidden", !currentUserIsAdmin);
+    }
+
+    function setBadges(streak) {
+      const syncBadge = (el, unlockAt) => {
+        const unlocked = streak >= unlockAt;
+        el.classList.toggle("locked", !unlocked);
+        el.querySelector("strong").textContent = unlocked ? "Unlocked" : "Locked";
+      };
+      syncBadge(badge7, 7);
+      syncBadge(badge14, 14);
+      syncBadge(badge30, 30);
+    }
+
+    function loadReflectionSelection() {
+      const saved = localStorage.getItem(reflectionKey());
+      moodButtons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.mood === saved);
+      });
+    }
+
+    function launchConfetti() {
+      const colors = ["#4F8CFF", "#FFB84D", "#4CAF50", "#f97316", "#8b5cf6"];
+      for (let i = 0; i < 80; i++) {
+        const piece = document.createElement("span");
+        piece.className = "confetti";
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDelay = `${Math.random() * 0.22}s`;
+        piece.style.transform = `rotate(${Math.random() * 360}deg)`;
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 1400);
+      }
+    }
+
+    async function api(path, options = {}) {
+      const token = getToken();
+      const headers = {
+        "Content-Type": "application/json",
+        ...(options.headers || {}),
+      };
+
+      if (token) headers.Authorization = `Bearer ${token}`;
+
+      const res = await fetch(path, { ...options, headers });
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        throw new Error(data.message || "Request failed");
+      }
+
+      return data;
+    }
+
+    function renderOverviewRows() {
+      const grade = gradeFilter.value.trim().toLowerCase();
+      const section = sectionFilter.value.trim().toLowerCase();
+      const filtered = allUsers.filter((u) => {
+        const gradeOk = !grade || String(u.grade_level || "").toLowerCase() === grade;
+        const sectionOk = !section || String(u.section || "").toLowerCase() === section;
+        return gradeOk && sectionOk;
+      });
+
+      overviewBody.innerHTML = filtered
+        .sort((a, b) => b.confidence_points - a.confidence_points)
+        .map((u) => `
+          <tr>
+            <td>${u.name || "-"}</td>
+            <td>${u.grade_level || "-"}</td>
+            <td>${u.section || "-"}</td>
+            <td>${u.confidence_points}</td>
+            <td>${u.current_streak}</td>
+            <td>${u.weeklyScore}/7</td>
+          </tr>
+        `)
+        .join("");
+    }
+
+    function fillOverviewFilters() {
+      const currentGrade = gradeFilter.value;
+      const currentSection = sectionFilter.value;
+      const grades = [...new Set(allUsers.map((u) => u.grade_level).filter(Boolean))].sort();
+      const sections = [...new Set(allUsers.map((u) => u.section).filter(Boolean))].sort();
+
+      gradeFilter.innerHTML = '<option value="">All Grade Levels</option>' +
+        grades.map((g) => `<option value="${g}">${g}</option>`).join("");
+      sectionFilter.innerHTML = '<option value="">All Sections</option>' +
+        sections.map((s) => `<option value="${s}">${s}</option>`).join("");
+
+      gradeFilter.value = grades.includes(currentGrade) ? currentGrade : "";
+      sectionFilter.value = sections.includes(currentSection) ? currentSection : "";
+    }
+
+    async function loadOverview() {
+      if (!currentUserIsAdmin) return;
+      const data = await api("/api/dashboard/overview");
+      allUsers = Array.isArray(data.users) ? data.users : [];
+      fillOverviewFilters();
+      renderOverviewRows();
+    }
+
+    async function loadDashboard() {
+      try {
+        dashError.textContent = "";
+        const data = await api("/api/dashboard");
+        currentDayIndex = data.dayIndex ?? 0;
+        currentUser = data.user || null;
+        currentUserIsAdmin = Boolean(data.user?.is_admin);
+        setOverviewVisibility();
+
+        const streak = Number(data.user?.current_streak || 0);
+        const weekly = Number(data.weeklyScore || 0);
+        const percent = Math.max(0, Math.min(100, (weekly / 7) * 100));
+
+        streakEl.textContent = `${streak} Days`;
+        habitLevelEl.textContent = data.habitStrength || "Beginner";
+        weeklyScoreTextEl.textContent = `${weekly}/7`;
+        weeklyRankEl.textContent = data.weeklyRank || "Fresh Start";
+        todayTaskEl.textContent = data.todayTask || "No task found.";
+        renderReflectionHistory(data.completions, data.user?.created_at);
+
+        weeklyProgressBar.style.width = `${percent}%`;
+        setBadges(streak);
+        loadReflectionSelection();
+
+        showDashboard();
+        await loadOverview();
+      } catch (err) {
+        localStorage.removeItem("token");
+        currentUser = null;
+        currentUserIsAdmin = false;
+        setOverviewVisibility();
+        showAuth();
+        authError.textContent = err.message;
+      }
+    }
+
+    authForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      authError.textContent = "";
+
+      const formData = new FormData(authForm);
+      const payload = {
+        email: formData.get("email"),
+        password: formData.get("password"),
+      };
+
+      if (isSignup) {
+        payload.name = formData.get("name");
+        payload.grade_level = formData.get("grade_level");
+        payload.section = formData.get("section");
+        payload.admin_code = formData.get("admin_code");
+      }
+
+      try {
+        authSubmit.disabled = true;
+        const endpoint = isSignup ? "/api/auth/signup" : "/api/auth/login";
+        const data = await api(endpoint, {
+          method: "POST",
+          body: JSON.stringify(payload),
+        });
+
+        localStorage.setItem("token", data.token);
+        currentUser = data.user || null;
+        currentUserIsAdmin = Boolean(data.user?.is_admin);
+        setOverviewVisibility();
+        await loadDashboard();
+      } catch (err) {
+        authError.textContent = err.message;
+      } finally {
+        authSubmit.disabled = false;
+      }
+    });
+
+    toggleAuth.addEventListener("click", () => setAuthMode(!isSignup));
+
+    completeBtn.addEventListener("click", async () => {
+      try {
+        completeBtn.disabled = true;
+        dashError.textContent = "";
+        await api("/api/dashboard/complete", {
+          method: "POST",
+          body: JSON.stringify({ dayIndex: currentDayIndex }),
+        });
+        launchConfetti();
+        await loadDashboard();
+      } catch (err) {
+        dashError.textContent = err.message;
+      } finally {
+        completeBtn.disabled = false;
+      }
+    });
+
+    moodButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!currentUser) return;
+        const mood = btn.dataset.mood;
+        localStorage.setItem(reflectionKey(), mood);
+        loadReflectionSelection();
+      });
+    });
+
+    refreshOverviewBtn.addEventListener("click", async () => {
+      try {
+        await loadOverview();
+      } catch (err) {
+        dashError.textContent = err.message;
+      }
+    });
+
+    gradeFilter.addEventListener("change", renderOverviewRows);
+    sectionFilter.addEventListener("change", renderOverviewRows);
+
+    logoutBtn.addEventListener("click", () => {
+      localStorage.removeItem("token");
+      authForm.reset();
+      currentUser = null;
+      currentUserIsAdmin = false;
+      setOverviewVisibility();
+      showAuth();
+    });
+
+    notifyBtn.addEventListener("click", async () => {
+      if (!("Notification" in window)) {
+        dashError.textContent = "Notifications are not supported in this browser.";
+        return;
+      }
+
+      const permission = await Notification.requestPermission();
+      if (permission === "granted") {
+        notifyBtn.textContent = "Reminder Enabled";
+        new Notification("One Minute Challenge", {
+          body: "Reminder: complete your 1-minute habit task today.",
+        });
+      } else {
+        dashError.textContent = "Notification permission denied.";
+      }
+    });
+
+    if (getToken()) {
+      loadDashboard();
+    } else {
+      setOverviewVisibility();
+      showAuth();
+    }
+  </script>
+</body>
+</html>
